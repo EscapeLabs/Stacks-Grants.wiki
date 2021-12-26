@@ -1,0 +1,4 @@
+digraph DataFlow {
+    TxLogApi -> miniNode;
+    localNode -> TxLogApi;
+}

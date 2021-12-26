@@ -1,4 +1,6 @@
-# Background
+# Stacks MiniNode proposal
+
+## Background
 Attacking Stacks scaling problems with a decentralized and simple "mini node" approach
 
 Problems with developing dApps on Stacks:
@@ -118,18 +120,16 @@ There are a number of people across different stacks NFT projects who've express
 
 ## Risks
 
-- duplication of effort
+### duplication of effort
 We could be 'front running' some features that will eventually make it into the main Hiro API?
 But we can provide a quick testing ground and see what people are hacking out, then Hiro can consider if they want to add those features.
 Or provide some friendly competition with a much simpler stack to validate ideas and increase overall velocity and adoption.
 A 'stacks lite' dev environment to test ideas out.
 
-- not handing "write" transactions
+### not handing "write" transactions.
+
 It's out of scope to handle writing, since there is no real scaling benefit. Those need to be pushed to the mainnet anyway.
-
-This could be in the long-term future considered as type of "optimistic" transactions where we just write locally so a UI can show it's a write-request, and then wait for a confirmation but that's far beyond scope of what we need for pain points today.
-
-But this kind of work on scaling the stacks ecosystem does play into 2022 [scaling topics for Stacks](https://stacks.org/scaling-stacks) like [appChains](https://gist.github.com/jcnelson/c982e52075337ba75e00b79942164e31)
+This could be in the long-term future considered as type of "optimistic" transactions where we just write locally so a UI can show it's a write-request, and then wait for a confirmation but that's far beyond scope of what we need for pain points today. But this kind of work on scaling the stacks ecosystem does play into 2022 [scaling topics for Stacks](https://stacks.org/scaling-stacks) like [appChains](https://gist.github.com/jcnelson/c982e52075337ba75e00b79942164e31)
 
 
 ## Roadmap and future extensions
@@ -140,11 +140,9 @@ But this kind of work on scaling the stacks ecosystem does play into 2022 [scali
 - NPM module for the API to make it easy to query to public deployed instances
 - Docker setup for people who want to run it locally with minimal setup
 
-- 'state' concept
-we could provide a more intelligent processing of the data eg to make tracking all the owners of a token contained in a "Contract' db collection.
+- 'state' concept. we could provide a more intelligent processing of the data eg to make tracking all the owners of a token contained in a "Contract' db collection.
 
-- calling blockchain Read only functions for syncing state
-some internal data, eg for variables contained within the blockchain might need to call read-only functions on the blockchain itself.
+- calling smart contract Read only functions for syncing state. Some internal data, eg for variables contained within the blockchain might need to call read-only functions on the blockchain itself. The TX data doesn't provide this information.
 These are (recently) *very* slow - from 5s to a couple of minutes. In our (@EscapeLabs) current apps we do some of these calls to sync internal data, but we could consider an effective cache for this data here too.
 
 ## Fully Open Source
@@ -155,7 +153,7 @@ This project will be developed fully in public open-source repositories.
 
 The need for this project arose while developing a couple of other Stacks ecosystem projects.
 
-- [LayerC](https://stan.escapelabs.xyz/setup)
+### [LayerC](https://stan.escapelabs.xyz/setup)
 This is a bot to verify and track token ownership inside a discord community. We let users type `/verify` to login with their stacks wallet, and prove they own a token.
 The problem is that we have to scrape the user's entire wallet, for ALL tokens.
 Additionally we need to then somehow watch for changes on a range of tokens to see if they keep holding it.
@@ -165,20 +163,25 @@ https://stan.escapelabs.xyz/setup
 We've already used this bot for CrashPunks launch and Project Indigo for wallet verification, with more features coming in early 2022.
 This is the main focus for myself @dcsan  but i need the infrastructure features here to support more realtime updates, and so I thought about a more general and open sourced solution that would be useful to others.
 
-- [dCards](https://www.dcards.art/)
+### [dCards](https://www.dcards.art/)
+
 This project allows you to send an NFT token to another user as a Gift.
 For this we need to track if the other user has "claimed" the token.
 So we need to listen for events on a specific contract.
 
+
+## More notes
+
+- View this here:
+https://github.com/EscapeLabs/Stacks-Grants/wiki/MiniNode
+
+- clone the wiki proposal locally:
+git clone git@github.com:EscapeLabs/Stacks-Grants.wiki.git
+
+## DataFlow
 
 ## Submitted by
 David 'DC' Collier
 - https://twitter.com/DCsan
 - https://dc.rik.ai
 - https://github.com/dcsan
-
-
-View this here:
-
-git clone git@github.com:EscapeLabs/Stacks-Grants.wiki.git
-
